@@ -1,74 +1,76 @@
-import { ArrowUpIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+import { ArrowUp, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { navLinks, profile } from "../data/content";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-bg-elevated/50 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row lg:px-8">
-        <div className="flex flex-col items-center gap-1.5 sm:items-start">
+    <footer className="border-t border-line bg-bg px-6 py-10 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div>
           <a
             href="#home"
-            className="font-display text-xl font-extrabold text-gradient-accent"
+            className="inline-flex items-center gap-2.5 text-ink"
           >
-            {profile.initials}{" "}
-            <span className="text-sm font-semibold text-ink">{profile.name}</span>
+            <span className="grid h-7 w-7 place-items-center rounded-md border border-line bg-surface font-display text-[12px] font-bold">
+              {profile.initials}
+            </span>
+            <span className="font-display text-[15px] font-semibold">
+              {profile.name}
+            </span>
           </a>
-          <p className="text-xs text-soft">
-            © {new Date().getFullYear()} {profile.name} · Built with React, TypeScript &amp; Framer Motion.
+          <p className="mt-2 text-[13px] text-soft">
+            © {new Date().getFullYear()} {profile.name} · Built with React, TypeScript &amp; Tailwind CSS.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-muted">
-          {navLinks.slice(0, 5).map((link) => (
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-muted">
+          {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="transition hover:text-cyan-glow"
+              className="transition-colors hover:text-ink"
             >
               {link.label}
             </a>
           ))}
-        </div>
+        </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition hover:border-violet-glow/50 hover:text-ink"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
-            <GitHubIcon className="h-4 w-4" />
+            <FaGithub className="h-4 w-4" aria-hidden="true" />
           </a>
-          {profile.linkedin && (
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition hover:border-cyan-glow/50 hover:text-ink"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-            </a>
-          )}
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <FaLinkedinIn className="h-4 w-4" aria-hidden="true" />
+          </a>
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition hover:border-cyan-glow/50 hover:text-ink"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
-            <MailIcon className="h-4 w-4" />
+            <Mail className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href="#home"
             aria-label="Back to top"
             title="Back to top"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-cyan-glow/35 bg-cyan-glow/10 text-cyan-glow transition hover:-translate-y-0.5 hover:bg-cyan-glow/20"
+            className="ml-1 grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-accent/60 hover:text-accent"
           >
-            <ArrowUpIcon className="h-4 w-4" />
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
     </footer>
   );
 }
-

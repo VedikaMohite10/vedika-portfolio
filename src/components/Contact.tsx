@@ -1,252 +1,253 @@
 import { FormEvent, useState } from "react";
-import { Reveal, SectionHeading } from "./Reveal";
-import {
-  CheckIcon,
-  CopyIcon,
-  ExternalLinkIcon,
-  FileTextIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-  SendIcon,
-} from "./Icons";
+import { ArrowUpRight, Check, Copy, Download, Mail, Send } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { Reveal, SectionHeader } from "./Reveal";
 import { profile } from "../data/content";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [senderName, setSenderName] = useState("");
-  const [subject, setSubject] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [sentNote, setSentNote] = useState(false);
+  const [error, setError] = useState("");
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
-    } catch {}
+    } catch {
+      setError("Could not copy automatically. Please copy the address directly.");
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const mailSubject = encodeURIComponent(
-      subject.trim() || `Hello from ${senderName.trim() || "Portfolio Visitor"}`
+    setError("");
+
+    if (!name.trim()) {
+      setError("Please enter your name.");
+      return;
+    }
+    if (!email.trim() || !email.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (message.trim().length < 10) {
+      setError("Please include a short message (at least 10 characters).");
+      return;
+    }
+
+    const to = encodeURIComponent(profile.email);
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `${message.trim()}\n\nFrom: ${name.trim()} (${email.trim()})`
     );
-    const mailBody = encodeURIComponent(
-      `${message.trim()}\n\n— ${senderName.trim() || "A visitor"}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${mailSubject}&body=${mailBody}`;
-    setSentNote(true);
-    window.setTimeout(() => setSentNote(false), 3500);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-line bg-bg-secondary/70 px-4 py-3 text-[15px] text-ink placeholder:text-soft transition-colors duration-200 focus:border-accent focus:bg-surface focus:outline-none";
+
   return (
-    <section id="contact" className="relative px-6 pb-28 pt-24 lg:px-8">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading
-          eyebrow="Get in Touch"
-          title="Let's Build Something"
-          highlight="Impactful"
-          subtitle="Open to internships, exciting engineering projects, and technical collaborations."
+    <section
+      id="contact"
+      className="relative border-t border-line/60 bg-bg-secondary/40 px-6 py-24 lg:px-8"
+    >
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          kicker="Contact"
+          title="Let's Connect"
+          description="Open to software engineering internships, technical collaborations, and opportunities to build meaningful software."
         />
 
-        <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          {/* Left Direct Channels Card */}
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          {/* Left Column — Direct Contact Details (flat, clean dividers, no nested cards) */}
           <Reveal>
-            <div className="glass-card flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8">
-              <div>
-                <h3 className="font-display text-xl font-bold text-ink">
-                  Connect Directly
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Feel free to reach out via email or check out my repositories on GitHub.
-                  I typically reply promptly.
-                </p>
-
-                {/* Copyable email box */}
-                <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-line bg-bg-elevated/70 p-4">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-glow/30 bg-cyan-glow/10 text-cyan-glow">
-                      <MailIcon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-soft">
-                        Email
-                      </p>
-                      <a
-                        href={`mailto:${profile.email}`}
-                        className="block truncate text-sm font-medium text-ink hover:text-cyan-glow"
-                      >
-                        {profile.email}
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                      copied
-                        ? "border-emerald-400/50 bg-emerald-400/15 text-emerald-400"
-                        : "border-line bg-surface text-muted hover:border-cyan-glow/50 hover:text-ink"
-                    }`}
-                  >
-                    {copied ? (
-                      <>
-                        <CheckIcon className="h-3.5 w-3.5" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <CopyIcon className="h-3.5 w-3.5" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Quick links */}
-                <div className="mt-4 space-y-3">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between rounded-2xl border border-line bg-bg-elevated/60 p-4 transition hover:border-violet-glow/50 hover:bg-surface-hover"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-xl border border-violet-glow/30 bg-violet-glow/15 text-violet-bright">
-                        <GitHubIcon className="h-5 w-5" />
-                      </span>
-                      <span>
-                        <span className="block text-sm font-semibold text-ink">GitHub</span>
-                        <span className="block text-xs text-soft">@VedikaMohite10</span>
-                      </span>
-                    </span>
-                    <ExternalLinkIcon className="h-4 w-4 text-soft" />
-                  </a>
-
-                  {profile.linkedin && (
+            <div className="divide-y divide-line border-y border-line">
+              {/* Email + Copy */}
+              <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
+                      Email
+                    </p>
                     <a
-                      href={profile.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between rounded-2xl border border-line bg-bg-elevated/60 p-4 transition hover:border-cyan-glow/50 hover:bg-surface-hover"
+                      href={`mailto:${profile.email}`}
+                      className="block truncate text-[16px] font-medium text-ink transition-colors hover:text-accent"
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-glow/30 bg-cyan-glow/10 text-cyan-glow">
-                          <LinkedInIcon className="h-5 w-5" />
-                        </span>
-                        <span>
-                          <span className="block text-sm font-semibold text-ink">LinkedIn</span>
-                          <span className="block text-xs text-soft">vedika-mohite-8a7210380</span>
-                        </span>
-                      </span>
-                      <ExternalLinkIcon className="h-4 w-4 text-soft" />
+                      {profile.email}
                     </a>
-                  )}
-
-                  <a
-                    href={profile.resume}
-                    download="Vedika_Mohite_Resume.pdf"
-                    className="flex items-center justify-between rounded-2xl border border-line bg-bg-elevated/60 p-4 transition hover:border-cyan-glow/50 hover:bg-surface-hover"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-glow/30 bg-cyan-glow/10 text-cyan-glow">
-                        <FileTextIcon className="h-5 w-5" />
-                      </span>
-                      <span>
-                        <span className="block text-sm font-semibold text-ink">Resume</span>
-                        <span className="block text-xs text-soft">Vedika_Mohite_Resume.pdf</span>
-                      </span>
-                    </span>
-                    <ExternalLinkIcon className="h-4 w-4 text-soft" />
-                  </a>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-[13px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copy
+                    </>
+                  )}
+                </button>
               </div>
+
+              {/* GitHub */}
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <FaGithub className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
+                  <div>
+                    <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
+                      GitHub
+                    </p>
+                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                      github.com/{profile.githubHandle}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-soft transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <FaLinkedinIn className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
+                  <div>
+                    <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
+                      LinkedIn
+                    </p>
+                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                      in/{profile.linkedinHandle}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-soft transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+              </a>
+
+              {/* Resume */}
+              <a
+                href={profile.resume}
+                download={profile.resumeFilename}
+                className="group flex items-center justify-between gap-4 py-5 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <Download className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
+                  <div>
+                    <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
+                      Resume
+                    </p>
+                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                      {profile.resumeFilename}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[13px] font-medium text-muted group-hover:text-ink">
+                  PDF
+                </span>
+              </a>
             </div>
           </Reveal>
 
-          {/* Right Message Composer Card */}
-          <Reveal delay={0.1}>
+          {/* Right Column — Accessible Email-Draft Form */}
+          <Reveal delay={0.08}>
             <form
               onSubmit={handleSubmit}
-              className="glass-card flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8"
+              noValidate
+              className="surface-card rounded-2xl p-6 sm:p-8"
             >
-              <div>
-                <h3 className="font-display text-xl font-bold text-ink">
-                  Send a Message
-                </h3>
-                <p className="mt-1.5 text-sm text-muted">
-                  Compose a quick note — it opens directly in your email client ready to send.
-                </p>
-
-                <div className="mt-6 space-y-4">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="mb-1.5 block text-xs font-medium text-muted"
-                    >
-                      Your Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={senderName}
-                      onChange={(e) => setSenderName(e.target.value)}
-                      placeholder="Alex Rivera"
-                      className="w-full rounded-xl border border-line bg-bg-elevated/70 px-4 py-2.5 text-sm text-ink placeholder:text-soft/70 transition focus:border-violet-glow focus:outline-none focus:ring-2 focus:ring-violet-glow/20"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-subject"
-                      className="mb-1.5 block text-xs font-medium text-muted"
-                    >
-                      Subject
-                    </label>
-                    <input
-                      id="contact-subject"
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Project Collaboration / Internship Opportunity"
-                      className="w-full rounded-xl border border-line bg-bg-elevated/70 px-4 py-2.5 text-sm text-ink placeholder:text-soft/70 transition focus:border-violet-glow focus:outline-none focus:ring-2 focus:ring-violet-glow/20"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="mb-1.5 block text-xs font-medium text-muted"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={4}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Hi Vedika, I checked out your portfolio and wanted to connect about..."
-                      className="w-full resize-none rounded-xl border border-line bg-bg-elevated/70 px-4 py-2.5 text-sm text-ink placeholder:text-soft/70 transition focus:border-violet-glow focus:outline-none focus:ring-2 focus:ring-violet-glow/20"
-                    />
-                  </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-[14px] font-medium text-ink"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-[14px] font-medium text-ink"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className={inputClass}
+                  />
                 </div>
               </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-[14px] font-medium text-ink"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share a quick note about the role, project, or collaboration."
+                  className={`${inputClass} resize-y`}
+                />
+              </div>
+
+              {error && (
+                <p role="alert" className="mt-3 text-[14px] text-rose-500">
+                  {error}
+                </p>
+              )}
 
               <div className="mt-6">
                 <button
                   type="submit"
-                  className="btn-primary-glow inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+                  className="btn-primary h-12 w-full rounded-xl px-6 text-[15px] font-semibold sm:w-auto"
                 >
-                  <SendIcon className="h-4 w-4" />
-                  Launch Email Draft
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Compose in Gmail
                 </button>
-                {sentNote && (
-                  <p className="mt-3 text-center text-xs text-cyan-glow">
-                    Opening your email app with the message pre-filled.
-                  </p>
-                )}
               </div>
             </form>
           </Reveal>

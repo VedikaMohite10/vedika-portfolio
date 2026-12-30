@@ -4,66 +4,39 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "var(--bg)",
-        "bg-elevated": "var(--bg-elevated)",
-        surface: "var(--surface)",
-        "surface-hover": "var(--surface-hover)",
-        line: "var(--line)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        soft: "var(--soft)",
-        violet: {
-          glow: "#8b5cf6",
-          soft: "#a855f7",
-          bright: "#c084fc",
+        bg: "rgb(var(--bg) / <alpha-value>)",
+        "bg-secondary": "rgb(var(--bg-secondary) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-hover": "rgb(var(--surface-hover) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        "line-strong": "rgb(var(--line-strong) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        soft: "rgb(var(--soft) / <alpha-value>)",
+        accent: {
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          secondary: "rgb(var(--accent-secondary) / <alpha-value>)",
+          soft: "var(--accent-soft)",
         },
-        indigo: {
-          brand: "#6366f1",
-        },
-        cyan: {
-          glow: "#60a5fa",
-          soft: "#38bdf8",
+        gold: {
+          DEFAULT: "rgb(var(--gold) / <alpha-value>)",
+          soft: "var(--gold-soft)",
         },
       },
       fontFamily: {
-        hero: ['"Sora"', '"Space Grotesk"', "system-ui", "sans-serif"],
-        display: ['"Space Grotesk"', '"Sora"', "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
         sans: ['"Inter"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+      },
+      borderRadius: {
+        xl: "0.75rem",
+        "2xl": "1rem",
       },
       boxShadow: {
-        "glow-violet": "0 0 32px -8px rgba(139, 92, 246, 0.55)",
-        "glow-cyan": "0 0 28px -8px rgba(96, 165, 250, 0.45)",
-        "card-dark": "0 20px 50px -20px rgba(0, 0, 0, 0.65)",
+        subtle: "var(--shadow-subtle)",
+        elevated: "var(--shadow-elevated)",
       },
-      keyframes: {
-        driftSlow: {
-          "0%, 100%": { transform: "translate3d(0px, 0px, 0)" },
-          "50%": { transform: "translate3d(18px, -14px, 0)" },
-        },
-        driftReverse: {
-          "0%, 100%": { transform: "translate3d(0px, 0px, 0)" },
-          "50%": { transform: "translate3d(-16px, 12px, 0)" },
-        },
-        floatSubtle: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-6px)" },
-        },
-        spinSlow: {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        gradientShift: {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
-      },
-      animation: {
-        "drift-slow": "driftSlow 18s ease-in-out infinite",
-        "drift-reverse": "driftReverse 22s ease-in-out infinite",
-        "float-subtle": "floatSubtle 6s ease-in-out infinite",
-        "spin-slow": "spinSlow 36s linear infinite",
-        "gradient-shift": "gradientShift 8s ease infinite",
+      transitionTimingFunction: {
+        editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

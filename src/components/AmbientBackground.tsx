@@ -1,26 +1,20 @@
 export default function AmbientBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Subtle quiet dot grid */}
-      <div className="bg-dot-grid absolute inset-0 opacity-45" />
+      {/* Subtle architectural grid faded smoothly away from top */}
+      <div className="bg-subtle-grid absolute inset-0" />
 
-      {/* Slow drifting top-left violet wash */}
+      {/* Minimal top radial ambient light */}
       <div
-        className="animate-drift-slow absolute -left-48 -top-48 h-[38rem] w-[38rem] rounded-full opacity-80 blur-[130px]"
-        style={{ background: "radial-gradient(circle, var(--glow-a) 0%, transparent 70%)" }}
+        className="absolute left-1/2 top-[-14rem] h-[44rem] w-[72rem] -translate-x-1/2 rounded-full blur-[120px]"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, var(--ambient-a) 0%, var(--ambient-b) 42%, transparent 72%)",
+        }}
       />
 
-      {/* Slow drifting right electric-blue wash */}
-      <div
-        className="animate-drift-reverse absolute -right-40 top-[16%] h-[34rem] w-[34rem] rounded-full opacity-70 blur-[130px]"
-        style={{ background: "radial-gradient(circle, var(--glow-b) 0%, transparent 70%)" }}
-      />
-
-      {/* Quiet lower violet depth */}
-      <div
-        className="absolute bottom-[-12%] left-[28%] h-[28rem] w-[28rem] rounded-full opacity-50 blur-[140px]"
-        style={{ background: "radial-gradient(circle, var(--glow-a) 0%, transparent 72%)" }}
-      />
+      {/* Ultra-subtle noise grain for editorial depth */}
+      <div className="bg-noise absolute inset-0" />
     </div>
   );
 }

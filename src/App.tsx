@@ -2,10 +2,10 @@ import { MotionConfig } from "framer-motion";
 import AmbientBackground from "./components/AmbientBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Projects from "./components/Projects";
-import EngineeringMind from "./components/EngineeringMind";
 import Skills from "./components/Skills";
+import About from "./components/About";
+import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -15,12 +15,12 @@ export default function App() {
       <div className="relative min-h-screen overflow-x-clip">
         <AmbientBackground />
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
-          <About />
           <Projects />
-          <EngineeringMind />
           <Skills />
+          <About />
+          <Achievements />
           <Contact />
         </main>
         <Footer />

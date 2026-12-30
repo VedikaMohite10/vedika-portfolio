@@ -1,154 +1,255 @@
-import { MouseEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Reveal, SectionHeading } from "./Reveal";
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  CloseIcon,
-  CpuIcon,
-  ExternalLinkIcon,
-  GitHubIcon,
-  PhoneIcon,
-  ServerIcon,
-} from "./Icons";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Maximize2, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
+import { BrandIcon } from "./BrandIcon";
+import { Reveal, SectionHeader } from "./Reveal";
 import { Project, ProjectCategory, projects } from "../data/content";
 
 const categories: ProjectCategory[] = ["All", "AI & Backend", "Mobile"];
 
-function getProjectIcon(id: string) {
-  if (id === "sara-ai") return CpuIcon;
-  if (id === "smart-waste") return PhoneIcon;
-  return ServerIcon;
+function ArchitectureFlow({ steps }: { steps: Project["architecture"] }) {
+  return (
+    <div className="rounded-xl border border-line bg-bg-secondary/80 p-5 sm:p-6">
+      <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-soft">
+        System Architecture
+      </p>
+      <ol className="space-y-3.5">
+        {steps.map((step, i) => (
+          <li key={step.label} className="relative flex items-start gap-3.5">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line bg-surface text-[11px] font-semibold tabular-nums text-accent">
+              {i + 1}
+            </span>
+            {i < steps.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-[-14px] left-[11.5px] top-7 w-px bg-line"
+              />
+            )}
+            <div className="min-w-0">
+              <p className="text-[14px] font-semibold text-ink">{step.label}</p>
+              <p className="text-[13px] leading-snug text-muted">{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
-function ProjectCard({
+function DesktopScreenshotVisual({
+  visual,
+  onEnlarge,
+}: {
+  visual: NonNullable<Project["visual"]>;
+  onEnlarge: (v: NonNullable<Project["visual"]>) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onEnlarge(visual)}
+      aria-label={`Enlarge screenshot: ${visual.alt}`}
+      className="group relative block w-full overflow-hidden rounded-xl border border-line-strong bg-[#0a0d16] text-left shadow-elevated transition-all duration-200 hover:border-accent/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      {/* Subtle Desktop Browser / App Window Chrome */}
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#101420] px-3.5 py-2.5">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        </div>
+        {visual.frameLabel && (
+          <span className="truncate rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+            {visual.frameLabel}
+          </span>
+        )}
+        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-slate-400 transition-colors group-hover:bg-white/10 group-hover:text-white">
+          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      </div>
+
+      {/* Exact Screenshot — Original Aspect Ratio Preserved */}
+      <div className="relative bg-[#090b12]">
+        <img
+          src={visual.src}
+          alt={visual.alt}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+        />
+      </div>
+    </button>
+  );
+}
+
+function PhoneScreenshotVisual({
+  visual,
+  compact = false,
+  onEnlarge,
+}: {
+  visual: NonNullable<Project["visual"]>;
+  compact?: boolean;
+  onEnlarge: (v: NonNullable<Project["visual"]>) => void;
+}) {
+  return (
+    <div className="flex items-center justify-center rounded-xl border border-line bg-bg-secondary/80 px-6 py-7">
+      <button
+        type="button"
+        onClick={() => onEnlarge(visual)}
+        aria-label={`Enlarge screenshot: ${visual.alt}`}
+        className={`group relative w-full rounded-[2rem] border-[3px] border-line-strong bg-[#0a0d16] p-2 shadow-elevated transition-all duration-200 hover:border-accent/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          compact ? "max-w-[205px]" : "max-w-[220px] sm:max-w-[235px]"
+        }`}
+      >
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-[#090b12]">
+          <img
+            src={visual.src}
+            alt={visual.alt}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full object-contain"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-lg border border-white/15 bg-black/60 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+          </span>
+        </div>
+      </button>
+    </div>
+  );
+}
+
+function ProjectShowcase({
   project,
-  onSelect,
   index,
+  onSelect,
+  onEnlarge,
 }: {
   project: Project;
-  onSelect: (p: Project) => void;
   index: number;
+  onSelect: (p: Project) => void;
+  onEnlarge: (v: NonNullable<Project["visual"]>) => void;
 }) {
-  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-  const Icon = getProjectIcon(project.id);
-  const isCyan = project.category === "Mobile";
-
-  const handleMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
+  // Alternate visual side on desktop for balanced editorial rhythm
+  const flipDesktop = index % 2 === 1;
+  const isDesktopShot = project.visual?.kind === "desktop-screenshot";
 
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
-      className="glass-card group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 sm:p-7"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className={`surface-card surface-card-interactive grid gap-8 rounded-2xl p-6 sm:p-9 lg:items-center lg:gap-10 ${
+        isDesktopShot
+          ? flipDesktop
+            ? "lg:grid-cols-[1.12fr_0.88fr]"
+            : "lg:grid-cols-[0.88fr_1.12fr]"
+          : "lg:grid-cols-[1.15fr_0.85fr]"
+      }`}
     >
-      {/* Interactive pointer spotlight glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(139, 92, 246, 0.16), transparent 65%)`,
-        }}
-      />
-
-      {/* Top accent line */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r ${
-          isCyan
-            ? "from-cyan-glow via-teal-300 to-indigo-brand"
-            : "from-indigo-brand via-violet-soft to-cyan-glow"
-        } opacity-75 transition-opacity group-hover:opacity-100`}
-      />
-
-      <div className="relative z-10 flex h-full flex-col">
-        {/* Header row */}
-        <div className="flex items-start justify-between gap-4">
-          <div
-            className={`grid h-12 w-12 place-items-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${
-              isCyan
-                ? "border-cyan-glow/35 bg-cyan-glow/10 text-cyan-glow"
-                : "border-violet-glow/35 bg-violet-glow/15 text-violet-bright"
-            }`}
-          >
-            <Icon className="h-5 w-5" />
-          </div>
-          <span className="rounded-full border border-line bg-bg-elevated/70 px-3 py-1 text-[11px] font-medium text-muted">
-            {project.category}
+      {/* Text / Details Column */}
+      <div className={flipDesktop ? "lg:order-2" : "lg:order-1"}>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="text-[12px] font-semibold tabular-nums text-soft">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span aria-hidden="true" className="h-3 w-px bg-line-strong" />
+          <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
+            {project.featured ? `Featured · ${project.category}` : project.category}
           </span>
         </div>
 
-        {/* Title & tagline */}
-        <h3 className="mt-5 font-display text-xl font-bold leading-snug text-ink transition-colors group-hover:text-violet-bright">
+        <h3 className="type-project-title mt-3 text-ink sm:text-[1.85rem]">
           {project.name}
         </h3>
-        <p className="mt-1 text-xs font-medium uppercase tracking-wider text-cyan-glow/90">
-          {project.tagline}
+        <p className="mt-1 text-[15px] font-medium text-muted">
+          {project.roleSummary}
         </p>
 
-        <p className="mt-3.5 text-sm leading-relaxed text-muted">{project.summary}</p>
+        <p className="mt-4 text-[15.5px] leading-relaxed text-ink/90">
+          {project.problem}
+        </p>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
+          {project.solution}
+        </p>
 
-        {/* Key metrics when present */}
-        {project.stats && project.stats.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.stats.map((stat) => (
+        {project.outcomes && project.outcomes.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {project.outcomes.map((outcome) => (
               <span
-                key={stat}
-                className="inline-flex items-center gap-1 rounded-lg border border-cyan-glow/25 bg-cyan-glow/10 px-2.5 py-1 text-[11px] font-medium text-cyan-glow"
+                key={outcome}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 bg-accent-soft px-3 py-1.5 text-[13px] font-medium text-accent"
               >
-                <CheckIcon className="h-3 w-3" />
-                {stat}
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                {outcome}
               </span>
             ))}
           </div>
         )}
 
-        {/* Tech stack pills */}
-        <div className="mb-6 mt-5 flex flex-wrap gap-1.5">
+        {/* Authentic Tech Stack */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2.5">
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md border border-line bg-bg-elevated/60 px-2.5 py-1 font-mono text-[11px] text-muted"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-muted"
             >
+              <BrandIcon id={t} className="h-4 w-4" />
               {t}
             </span>
           ))}
         </div>
 
-        {/* Footer CTAs */}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-5">
+        {/* Actions */}
+        <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-line pt-6">
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-bright transition hover:text-cyan-glow"
+            className="btn-primary group h-10 rounded-xl px-5 text-[14px] font-semibold"
           >
             View Details
-            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </button>
 
           <a
             href={project.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-bg-elevated/60 px-3 py-1.5 text-xs font-medium text-ink transition hover:border-cyan-glow/50 hover:text-cyan-glow"
+            className="btn-secondary h-10 rounded-xl px-4 text-[14px] font-semibold"
           >
-            <GitHubIcon className="h-3.5 w-3.5" />
-            Code
+            <FaGithub className="h-4 w-4" aria-hidden="true" />
+            GitHub
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
+
+          {project.liveDemo && (
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+            >
+              Live Demo
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
+      </div>
+
+      {/* Visual Column — Authentic App Screenshots (Click to Enlarge) */}
+      <div className={flipDesktop ? "lg:order-1" : "lg:order-2"}>
+        {project.visual?.kind === "desktop-screenshot" ? (
+          <DesktopScreenshotVisual visual={project.visual} onEnlarge={onEnlarge} />
+        ) : project.visual?.kind === "phone-screenshot" ? (
+          <PhoneScreenshotVisual visual={project.visual} onEnlarge={onEnlarge} />
+        ) : (
+          <ArchitectureFlow steps={project.architecture} />
+        )}
       </div>
     </motion.article>
   );
@@ -157,15 +258,22 @@ function ProjectCard({
 export default function Projects() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [lightbox, setLightbox] = useState<NonNullable<Project["visual"]> | null>(null);
 
   const visible =
     filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") {
+        if (lightbox) {
+          setLightbox(null);
+        } else {
+          setSelected(null);
+        }
+      }
     };
-    if (selected) {
+    if (selected || lightbox) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", onKey);
     }
@@ -173,21 +281,23 @@ export default function Projects() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [selected]);
+  }, [selected, lightbox]);
 
   return (
-    <section id="projects" className="relative px-6 py-24 lg:px-8">
+    <section
+      id="projects"
+      className="relative border-t border-line/60 bg-bg-secondary/40 px-6 py-24 lg:px-8"
+    >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Portfolio"
-          title="Featured"
-          highlight="Projects"
-          subtitle="Production-minded systems spanning self-hosted AI agents, backend automation, and mobile platforms."
-        />
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeader
+            kicker="Selected Work"
+            title="Featured Projects"
+            description="Real application interfaces and backend APIs across self-hosted AI, Spring Boot, and Flutter. Click any screenshot to enlarge."
+          />
 
-        {/* Animated Category Filter Tabs */}
-        <Reveal className="mb-10 flex justify-center">
-          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-line bg-surface p-1.5 backdrop-blur-md">
+          {/* Simple Underline Filter Tabs */}
+          <Reveal className="mb-12 flex items-center gap-6 border-b border-line md:mb-[3.25rem]">
             {categories.map((cat) => {
               const active = filter === cat;
               return (
@@ -195,43 +305,41 @@ export default function Projects() {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
-                    active ? "text-white" : "text-muted hover:text-ink"
+                  className={`relative pb-3 text-[15px] font-medium transition-colors ${
+                    active ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
+                  {cat}
                   {active && (
                     <motion.span
-                      layoutId="project-filter-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-indigo-brand via-violet-soft to-purple-500 shadow-glow-violet"
+                      layoutId="projects-filter-underline"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-x-0 -bottom-px h-[2px] bg-accent"
                     />
                   )}
-                  {cat}
                 </button>
               );
             })}
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        {/* Project Cards Grid */}
-        <motion.div
-          layout
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
+        {/* Single-Column Vertically Stacked Full-Width Showcases */}
+        <div className="space-y-8">
           <AnimatePresence mode="popLayout">
             {visible.map((project, idx) => (
-              <ProjectCard
+              <ProjectShowcase
                 key={project.id}
                 project={project}
                 index={idx}
                 onSelect={setSelected}
+                onEnlarge={setLightbox}
               />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Interactive Project Detail Modal */}
+      {/* Technical Case Study Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -239,104 +347,205 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#040512]/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-labelledby="project-modal-title"
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              aria-labelledby="case-study-title"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="dark-surface relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-violet-glow/35 bg-[#0d102b] p-7 text-white shadow-[0_30px_90px_-15px_rgba(0,0,0,0.85)] sm:p-8"
+              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-elevated sm:p-9"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label="Close project details"
-                className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-cyan-glow/50 hover:text-white"
+                aria-label="Close case study"
+                className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-lg border border-line bg-bg-secondary text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
-                <CloseIcon className="h-4 w-4" />
+                <X className="h-4 w-4" />
               </button>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-glow/30 bg-cyan-glow/10 px-3 py-1 text-xs font-medium text-cyan-glow">
-                {selected.category}
-              </span>
-
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                Case Study · {selected.category}
+              </p>
               <h3
-                id="project-modal-title"
-                className="mt-4 pr-10 font-display text-2xl font-extrabold text-white sm:text-3xl"
+                id="case-study-title"
+                className="type-section-heading mt-2 pr-10 text-ink sm:text-[2.1rem]"
               >
                 {selected.name}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                {selected.summary}
-              </p>
+              <p className="mt-1 text-[15px] text-muted">{selected.roleSummary}</p>
 
-              {selected.stats && selected.stats.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {selected.stats.map((stat) => (
-                    <span
-                      key={stat}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-glow/30 bg-cyan-glow/10 px-3 py-1.5 text-xs font-semibold text-cyan-glow"
-                    >
-                      <CheckIcon className="h-3.5 w-3.5" />
-                      {stat}
-                    </span>
-                  ))}
+              {/* Problem & Solution */}
+              <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                <div className="rounded-xl border border-line bg-bg-secondary/70 p-4">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+                    Problem Statement
+                  </h4>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink/90">
+                    {selected.problem}
+                  </p>
                 </div>
-              )}
+                <div className="rounded-xl border border-line bg-bg-secondary/70 p-4">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+                    System Overview
+                  </h4>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink/90">
+                    {selected.solution}
+                  </p>
+                </div>
+              </div>
 
-              <div className="mt-6">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-bright">
-                  Key Architecture &amp; Highlights
+              {/* Engineering Contributions */}
+              <div className="mt-7">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+                  Engineering Contributions
                 </h4>
                 <ul className="mt-3 space-y-2.5">
-                  {selected.points.map((pt) => (
+                  {selected.contribution.map((item) => (
                     <li
-                      key={pt}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                      key={item}
+                      className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink/90"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-glow shadow-[0_0_8px_#60a5fa]" />
-                      <span>{pt}</span>
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {selected.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-200"
-                  >
-                    {t}
-                  </span>
-                ))}
+              {/* Authentic Screenshot + Architecture Diagram */}
+              {selected.visual?.kind === "phone-screenshot" ? (
+                <div className="mt-7 grid items-center gap-5 sm:grid-cols-[auto_1fr]">
+                  <PhoneScreenshotVisual
+                    visual={selected.visual}
+                    compact
+                    onEnlarge={setLightbox}
+                  />
+                  <ArchitectureFlow steps={selected.architecture} />
+                </div>
+              ) : selected.visual?.kind === "desktop-screenshot" ? (
+                <div className="mt-7 space-y-5">
+                  <DesktopScreenshotVisual
+                    visual={selected.visual}
+                    onEnlarge={setLightbox}
+                  />
+                  <ArchitectureFlow steps={selected.architecture} />
+                </div>
+              ) : (
+                <div className="mt-7">
+                  <ArchitectureFlow steps={selected.architecture} />
+                </div>
+              )}
+
+              {/* Verified Outcomes */}
+              {selected.outcomes && selected.outcomes.length > 0 && (
+                <div className="mt-7">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+                    Verified Outcomes
+                  </h4>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {selected.outcomes.map((outcome) => (
+                      <span
+                        key={outcome}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 bg-accent-soft px-3.5 py-2 text-[14px] font-medium text-accent"
+                      >
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                        {outcome}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Technologies */}
+              <div className="mt-7">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-soft">
+                  Technologies Used
+                </h4>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {selected.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg-secondary px-3 py-1.5 text-[13px] font-medium text-ink"
+                    >
+                      <BrandIcon id={t} className="h-4 w-4" />
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+              {/* Footer */}
+              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
                 <a
                   href={selected.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-primary-glow inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+                  className="btn-primary h-11 rounded-xl px-5 text-[14px] font-semibold"
                 >
-                  <GitHubIcon className="h-4 w-4" />
+                  <FaGithub className="h-4 w-4" aria-hidden="true" />
                   View Source on GitHub
-                  <ExternalLinkIcon className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:border-white/35 hover:text-white"
+                  className="btn-secondary h-11 rounded-xl px-5 text-[14px] font-medium"
                 >
                   Close
                 </button>
               </div>
             </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Fullscreen Screenshot Lightbox */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setLightbox(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.alt}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close enlarged screenshot"
+              className="fixed right-5 top-5 z-[101] grid h-10 w-10 place-items-center rounded-xl border border-white/20 bg-[#10141f] text-white transition-colors hover:border-white/45 hover:bg-[#1a2030]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <motion.img
+              key={lightbox.src}
+              src={lightbox.src}
+              alt={lightbox.alt}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] max-w-[94vw] rounded-xl border border-white/15 object-contain shadow-2xl"
+            />
+
+            <p className="mt-4 max-w-2xl text-center text-[13px] text-slate-300">
+              {lightbox.alt}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

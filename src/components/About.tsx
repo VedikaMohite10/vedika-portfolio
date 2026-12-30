@@ -1,207 +1,124 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { Reveal, SectionHeading } from "./Reveal";
-import {
-  BriefcaseIcon,
-  CalendarIcon,
-  CapIcon,
-  ExternalLinkIcon,
-  SparkIcon,
-  TrophyIcon,
-} from "./Icons";
-import { timelineEntries } from "../data/content";
+import { useRef } from "react";
+import { motion, useScroll } from "framer-motion";
+import { ArrowUpRight, Briefcase, GraduationCap, Users } from "lucide-react";
+import { Reveal, SectionHeader } from "./Reveal";
+import { journeyEntries } from "../data/content";
 
 export default function About() {
-  const [openId, setOpenId] = useState<string>(timelineEntries[0].id);
-  const trackRef = useRef<HTMLDivElement>(null);
-
+  const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start 78%", "end 60%"],
+    target: timelineRef,
+    offset: ["start 80%", "end 65%"],
   });
 
   return (
-    <section id="journey" className="relative px-6 py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <SectionHeading
-          eyebrow="Background"
-          title="Education &"
-          highlight="Experience"
-          subtitle="Select any milestone to view key details."
+    <section
+      id="journey"
+      className="relative border-t border-line/60 bg-bg-secondary/40 px-6 py-24 lg:px-8"
+    >
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          kicker="Journey"
+          title="Education & Experience"
+          description="Academic foundation, student leadership, and hands-on industry experience — all visible at a glance."
         />
 
-        <div ref={trackRef} className="relative pl-9 sm:pl-14">
-          {/* Base vertical line */}
+        <div ref={timelineRef} className="relative">
+          {/* Vertical track line (left on mobile, aligned after date column on desktop) */}
           <div
             aria-hidden="true"
-            className="absolute bottom-4 left-3 top-4 w-[1.5px] rounded-full bg-line sm:left-5"
+            className="absolute bottom-2 left-[11px] top-2 w-px bg-line md:left-[196px]"
           />
-          {/* Scroll-triggered gradient line */}
           <motion.div
             aria-hidden="true"
             style={{ scaleY: scrollYProgress }}
-            className="absolute bottom-4 left-3 top-4 w-[1.5px] origin-top rounded-full bg-gradient-to-b from-indigo-brand via-violet-soft to-cyan-glow sm:left-5"
+            className="absolute bottom-2 left-[11px] top-2 w-px origin-top bg-accent md:left-[196px]"
           />
 
-          <div className="space-y-4">
-            {timelineEntries.map((entry, idx) => {
-              const isOpen = openId === entry.id;
-              const isCyan = entry.kind === "community" || entry.kind === "internship";
+          <ol className="space-y-10 md:space-y-12">
+            {journeyEntries.map((entry, idx) => {
               const Icon =
-                entry.kind === "internship"
-                  ? BriefcaseIcon
+                entry.kind === "experience"
+                  ? Briefcase
                   : entry.kind === "community"
-                  ? SparkIcon
-                  : entry.kind === "diploma"
-                  ? TrophyIcon
-                  : CapIcon;
+                  ? Users
+                  : GraduationCap;
 
               return (
-                <Reveal key={entry.id} delay={idx * 0.06} className="relative">
-                  {/* Timeline node */}
-                  <button
-                    type="button"
-                    aria-label={`Select ${entry.title}`}
-                    onClick={() => setOpenId(isOpen ? "" : entry.id)}
-                    className={`absolute -left-[2rem] top-6 grid h-4 w-4 place-items-center rounded-full border-2 bg-bg transition-all duration-300 sm:-left-[2.95rem] ${
-                      isOpen
-                        ? isCyan
-                          ? "scale-110 border-cyan-glow shadow-[0_0_12px_rgba(96,165,250,0.6)]"
-                          : "scale-110 border-violet-soft shadow-[0_0_12px_rgba(168,85,247,0.65)]"
-                        : "border-line hover:border-violet-glow"
-                    }`}
-                  >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                        isOpen
-                          ? isCyan
-                            ? "bg-cyan-glow"
-                            : "bg-violet-soft"
-                          : "bg-soft/40"
-                      }`}
-                    />
-                  </button>
-
-                  {/* Interactive Timeline Card */}
-                  <div
-                    className={`glass-card overflow-hidden rounded-2xl transition-all duration-300 ${
-                      isOpen ? "border-violet-glow/40" : ""
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenId(isOpen ? "" : entry.id)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-start gap-4 p-5 text-left sm:p-6"
-                    >
-                      <span
-                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors ${
-                          isCyan
-                            ? "border-cyan-glow/30 bg-cyan-glow/10 text-cyan-glow"
-                            : "border-violet-glow/30 bg-violet-glow/15 text-violet-bright"
-                        }`}
-                      >
-                        <Icon className="h-4 w-4" />
+                <Reveal key={entry.id} delay={idx * 0.05} className="relative">
+                  <li className="grid gap-3 pl-9 md:grid-cols-[172px_1fr] md:gap-12 md:pl-0">
+                    {/* Date Column */}
+                    <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-end md:pt-1 md:text-right">
+                      <span className="text-[14px] font-medium tabular-nums text-muted md:text-[15px]">
+                        {entry.timespan}
                       </span>
+                      {entry.highlightMetric && (
+                        <span
+                          className={`text-[13px] font-semibold ${
+                            entry.id === "diploma" ? "text-gold" : "text-accent"
+                          }`}
+                        >
+                          {entry.highlightMetric}
+                        </span>
+                      )}
+                    </div>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-display text-lg font-bold text-ink">
-                            {entry.title}
-                          </h3>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated/70 px-2.5 py-0.5 text-[11px] font-medium text-muted">
-                            <CalendarIcon className="h-3 w-3 text-cyan-glow" />
-                            {entry.timespan}
-                          </span>
-                        </div>
+                    {/* Timeline Marker Node */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-1 grid h-[23px] w-[23px] place-items-center rounded-full border border-line-strong bg-bg text-muted md:left-[185px] ${
+                        entry.id === "diploma" ? "border-gold/50 text-gold" : ""
+                      }`}
+                    >
+                      <Icon className="h-3 w-3" />
+                    </span>
 
-                        <div className="mt-1 flex flex-wrap items-center gap-2">
-                          <p className="text-sm text-soft">{entry.organization}</p>
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                              isCyan
-                                ? "bg-cyan-glow/10 text-cyan-glow"
-                                : "bg-violet-glow/15 text-violet-bright"
-                            }`}
+                    {/* Open Editorial Content Block */}
+                    <article className="surface-card rounded-2xl p-6 sm:p-7">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="type-card-heading text-ink">{entry.title}</h3>
+                        {entry.link && (
+                          <a
+                            href={entry.link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
                           >
-                            {entry.badge}
-                          </span>
-                        </div>
-
-                        <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                          {entry.summary}
-                        </p>
+                            {entry.link.label}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                       </div>
 
-                      <span
-                        aria-hidden="true"
-                        className={`mt-1 shrink-0 text-sm text-soft transition-transform duration-300 ${
-                          isOpen ? "rotate-45 text-cyan-glow" : ""
-                        }`}
-                      >
-                        +
-                      </span>
-                    </button>
+                      <p className="mt-1 text-[15px] font-medium text-muted">
+                        {entry.institution}
+                        {entry.location ? ` · ${entry.location}` : ""}
+                      </p>
 
-                    {/* Expandable Details */}
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-line/70 px-5 pb-5 pt-4 sm:px-6 sm:pl-[4.75rem]">
-                            <ul className="space-y-2">
-                              {entry.details.map((detail) => (
-                                <li
-                                  key={detail}
-                                  className="flex items-start gap-2.5 text-sm text-muted"
-                                >
-                                  <span
-                                    className={`mt-2 h-1 w-1 shrink-0 rounded-full ${
-                                      isCyan ? "bg-cyan-glow" : "bg-violet-soft"
-                                    }`}
-                                  />
-                                  <span>{detail}</span>
-                                </li>
-                              ))}
-                            </ul>
+                      <p className="mt-3 text-[15px] leading-relaxed text-muted sm:text-[16px]">
+                        {entry.summary}
+                      </p>
 
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                              <div className="flex flex-wrap gap-1.5">
-                                {entry.tags?.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="rounded-md border border-line bg-bg-elevated/60 px-2.5 py-0.5 font-mono text-[11px] text-soft"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                              {entry.link && (
-                                <a
-                                  href={entry.link.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-glow transition hover:underline"
-                                >
-                                  {entry.link.label}
-                                  <ExternalLinkIcon className="h-3.5 w-3.5" />
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                      <ul className="mt-4 space-y-2 border-t border-line pt-4">
+                        {entry.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink/90"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </li>
                 </Reveal>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
     </section>
