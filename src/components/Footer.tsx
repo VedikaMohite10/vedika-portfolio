@@ -39,25 +39,25 @@ export default function Footer() {
           <a
             href={profile.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             <FaGithub className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={profile.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             <FaLinkedinIn className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -65,7 +65,7 @@ export default function Footer() {
             href="#home"
             aria-label="Back to top"
             title="Back to top"
-            className="ml-1 grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-accent/60 hover:text-accent"
+            className="ml-1 grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-accent/60 hover:text-accent"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </a>

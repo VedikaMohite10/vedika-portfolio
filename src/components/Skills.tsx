@@ -115,7 +115,7 @@ export default function Skills() {
                   {category.title}
                 </h3>
 
-                <ul className="grid grid-cols-2 gap-2.5">
+                <ul className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
                   {category.items.map((item) => {
                     const isActive = tooltip?.item.id === item.id;
                     return (
@@ -137,7 +137,7 @@ export default function Skills() {
                             }
                           }}
                           aria-describedby={isActive ? `skill-tip-${item.id}` : undefined}
-                          className={`group flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 ${
+                          className={`group flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 ${
                             isActive
                               ? "border-accent/55 bg-accent-soft text-ink"
                               : "border-line bg-bg-secondary/60 text-muted hover:border-line-strong hover:bg-surface-hover hover:text-ink"

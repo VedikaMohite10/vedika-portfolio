@@ -48,7 +48,7 @@ export default function Contact() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-line bg-bg-secondary/70 px-4 py-3 text-[15px] text-ink placeholder:text-soft transition-colors duration-200 focus:border-accent focus:bg-surface focus:outline-none";
+    "w-full rounded-xl border border-line bg-bg-secondary/70 px-4 py-3 text-base text-ink placeholder:text-soft transition-colors duration-200 focus:border-accent focus:bg-surface focus:outline-none sm:text-[15px]";
 
   return (
     <section
@@ -85,7 +85,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-[13px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-[13px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink sm:h-9 sm:min-h-[36px]"
                 >
                   {copied ? (
                     <>
@@ -105,16 +105,16 @@ export default function Contact() {
               <a
                 href={profile.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-4 py-5 transition-colors"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <FaGithub className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
                       GitHub
                     </p>
-                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                    <p className="truncate text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
                       github.com/{profile.githubHandle}
                     </p>
                   </div>
@@ -126,16 +126,16 @@ export default function Contact() {
               <a
                 href={profile.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-4 py-5 transition-colors"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <FaLinkedinIn className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
                       LinkedIn
                     </p>
-                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                    <p className="truncate text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
                       in/{profile.linkedinHandle}
                     </p>
                   </div>
@@ -143,25 +143,27 @@ export default function Contact() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-soft transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
               </a>
 
-              {/* Resume */}
+              {/* Resume — opens updated PDF in new tab */}
               <a
                 href={profile.resume}
-                download={profile.resumeFilename}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-4 py-5 transition-colors"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <Download className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-soft">
                       Resume
                     </p>
-                    <p className="text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
+                    <p className="truncate text-[16px] font-medium text-ink transition-colors group-hover:text-accent">
                       {profile.resumeFilename}
                     </p>
                   </div>
                 </div>
-                <span className="text-[13px] font-medium text-muted group-hover:text-ink">
+                <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-muted group-hover:text-ink">
                   PDF
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </a>
             </div>

@@ -153,7 +153,7 @@ function ProjectShowcase({
       }`}
     >
       {/* Text / Details Column */}
-      <div className={flipDesktop ? "lg:order-2" : "lg:order-1"}>
+      <div className={`min-w-0 ${flipDesktop ? "lg:order-2" : "lg:order-1"}`}>
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="text-[12px] font-semibold tabular-nums text-soft">
             {String(index + 1).padStart(2, "0")}
@@ -210,7 +210,7 @@ function ProjectShowcase({
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="btn-primary group h-10 rounded-xl px-5 text-[14px] font-semibold"
+            className="btn-primary group min-h-[44px] rounded-xl px-5 text-[14px] font-semibold sm:h-10 sm:min-h-[40px]"
           >
             View Details
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -219,8 +219,8 @@ function ProjectShowcase({
           <a
             href={project.repo}
             target="_blank"
-            rel="noreferrer"
-            className="btn-secondary h-10 rounded-xl px-4 text-[14px] font-semibold"
+            rel="noopener noreferrer"
+            className="btn-secondary min-h-[44px] rounded-xl px-4 text-[14px] font-semibold sm:h-10 sm:min-h-[40px]"
           >
             <FaGithub className="h-4 w-4" aria-hidden="true" />
             GitHub
@@ -231,8 +231,8 @@ function ProjectShowcase({
             <a
               href={project.liveDemo}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
             >
               Live Demo
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ function ProjectShowcase({
       </div>
 
       {/* Visual Column — Authentic App Screenshots (Click to Enlarge) */}
-      <div className={flipDesktop ? "lg:order-1" : "lg:order-2"}>
+      <div className={`min-w-0 ${flipDesktop ? "lg:order-1" : "lg:order-2"}`}>
         {project.visual?.kind === "desktop-screenshot" ? (
           <DesktopScreenshotVisual visual={project.visual} onEnlarge={onEnlarge} />
         ) : project.visual?.kind === "phone-screenshot" ? (
@@ -297,7 +297,7 @@ export default function Projects() {
           />
 
           {/* Simple Underline Filter Tabs */}
-          <Reveal className="mb-12 flex items-center gap-6 border-b border-line md:mb-[3.25rem]">
+          <Reveal className="mb-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line md:mb-[3.25rem]">
             {categories.map((cat) => {
               const active = filter === cat;
               return (
@@ -488,7 +488,7 @@ export default function Projects() {
                 <a
                   href={selected.repo}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-primary h-11 rounded-xl px-5 text-[14px] font-semibold"
                 >
                   <FaGithub className="h-4 w-4" aria-hidden="true" />

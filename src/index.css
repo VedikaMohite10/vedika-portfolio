@@ -15,8 +15,6 @@
   --accent: 79 70 229;
   --accent-secondary: 109 40 217;
   --accent-soft: rgba(79, 70, 229, 0.08);
-  --gold: 180 83 9;
-  --gold-soft: rgba(180, 83, 9, 0.08);
   --nav-bg: rgba(248, 249, 252, 0.84);
   --grid-line: rgba(15, 20, 32, 0.035);
   --ambient-a: rgba(79, 70, 229, 0.06);
@@ -39,8 +37,6 @@
   --accent: 129 140 248;
   --accent-secondary: 167 139 250;
   --accent-soft: rgba(129, 140, 248, 0.11);
-  --gold: 229 184 105;
-  --gold-soft: rgba(229, 184, 105, 0.1);
   --nav-bg: rgba(9, 11, 18, 0.82);
   --grid-line: rgba(244, 245, 247, 0.028);
   --ambient-a: rgba(129, 140, 248, 0.085);
@@ -70,9 +66,9 @@ body {
 /* Editorial typography utilities using fluid clamp() */
 .type-hero-name {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: clamp(3rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.45rem, 6.2vw, 5.4rem);
   font-weight: 800;
-  line-height: 1.01;
+  line-height: 1.04;
   letter-spacing: -0.038em;
 }
 

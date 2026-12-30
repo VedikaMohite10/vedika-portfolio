@@ -93,8 +93,8 @@ export const profile = {
     "IT Engineering student at Pune Institute of Computer Technology with hands-on experience in Java backend systems, full-stack development, mobile applications, and applied AI.",
   location: "Pune, India",
   photo: "/photo.jpg",
-  resume: "/resume.pdf",
-  resumeFilename: "Vedika_Mohite_Resume.pdf",
+  resume: "/vedika_resume.pdf",
+  resumeFilename: "vedika_resume.pdf",
   github,
   githubHandle: "VedikaMohite10",
   linkedin: "https://www.linkedin.com/in/vedika-mohite-8a7210380",
@@ -121,8 +121,8 @@ export const credibilityHighlights = [
 export const journeyEntries: JourneyEntry[] = [
   {
     id: "pict",
-    timespan: "2026 – Present",
-    title: "B.E. Information Technology",
+    timespan: "2025 – 2028",
+    title: "B.Tech in Information Technology",
     institution: "Pune Institute of Computer Technology (PICT), Pune",
     kind: "education",
     highlightMetric: "CGPA 9.82",
@@ -321,7 +321,7 @@ export const academicAchievements: AcademicAchievement[] = [
     id: "pict-excellence",
     title: "9.82 CGPA",
     institution: "Pune Institute of Computer Technology",
-    subtitle: "B.E. Information Technology",
+    subtitle: "B.Tech in Information Technology",
   },
 ];
 

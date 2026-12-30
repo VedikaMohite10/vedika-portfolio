@@ -53,11 +53,7 @@ export default function About() {
                         {entry.timespan}
                       </span>
                       {entry.highlightMetric && (
-                        <span
-                          className={`text-[13px] font-semibold ${
-                            entry.id === "diploma" ? "text-gold" : "text-accent"
-                          }`}
-                        >
+                        <span className="text-[13px] font-semibold text-accent">
                           {entry.highlightMetric}
                         </span>
                       )}
@@ -67,22 +63,22 @@ export default function About() {
                     <span
                       aria-hidden="true"
                       className={`absolute left-0 top-1 grid h-[23px] w-[23px] place-items-center rounded-full border border-line-strong bg-bg text-muted md:left-[185px] ${
-                        entry.id === "diploma" ? "border-gold/50 text-gold" : ""
+                        entry.id === "diploma" ? "border-accent/55 text-accent" : ""
                       }`}
                     >
                       <Icon className="h-3 w-3" />
                     </span>
 
                     {/* Open Editorial Content Block */}
-                    <article className="surface-card rounded-2xl p-6 sm:p-7">
+                    <article className="surface-card min-w-0 rounded-2xl p-5 sm:p-7">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="type-card-heading text-ink">{entry.title}</h3>
+                        <h3 className="type-card-heading break-words text-ink">{entry.title}</h3>
                         {entry.link && (
                           <a
                             href={entry.link.url}
                             target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[36px] items-center gap-1 text-[14px] font-medium text-accent transition-opacity hover:opacity-80"
                           >
                             {entry.link.label}
                             <ArrowUpRight className="h-3.5 w-3.5" />

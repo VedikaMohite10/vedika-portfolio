@@ -40,8 +40,8 @@ export default function Hero() {
               className="type-hero-role mt-4 text-muted"
             >
               <span className="text-ink">Software Engineer</span>
-              <span className="mx-2.5 text-line-strong">|</span>
-              <span>Backend, Full-Stack &amp; Applied AI</span>
+              <span className="mx-2.5 hidden text-line-strong sm:inline">|</span>
+              <span className="mt-1 block sm:mt-0 sm:inline">Backend, Full-Stack &amp; Applied AI</span>
             </motion.p>
 
             <motion.p
@@ -62,7 +62,7 @@ export default function Hero() {
             >
               <a
                 href="#projects"
-                className="btn-primary group h-12 rounded-xl px-6 text-[15px] font-semibold"
+                className="btn-primary group h-12 w-full rounded-xl px-6 text-[15px] font-semibold sm:w-auto"
               >
                 View My Projects
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -71,7 +71,7 @@ export default function Hero() {
               <a
                 href={profile.resume}
                 download={profile.resumeFilename}
-                className="btn-secondary group h-12 rounded-xl px-6 text-[15px] font-semibold"
+                className="btn-secondary group h-12 w-full rounded-xl px-6 text-[15px] font-semibold sm:w-auto"
               >
                 <Download className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
                 Download Resume
@@ -83,31 +83,31 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.38 }}
-              className="mt-8 flex items-center gap-5"
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3"
             >
               <a
                 href={profile.github}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
               >
                 <FaGithub className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span>GitHub</span>
               </a>
-              <span aria-hidden="true" className="h-4 w-px bg-line" />
+              <span aria-hidden="true" className="hidden h-4 w-px bg-line sm:inline-block" />
               <a
                 href={profile.linkedin}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
               >
                 <FaLinkedinIn className="h-[17px] w-[17px]" aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
-              <span aria-hidden="true" className="h-4 w-px bg-line" />
+              <span aria-hidden="true" className="hidden h-4 w-px bg-line sm:inline-block" />
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-2 text-[15px] font-medium text-muted transition-colors hover:text-ink"
               >
                 <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span>Email</span>

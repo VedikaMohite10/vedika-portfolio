@@ -18,10 +18,6 @@ export default {
           secondary: "rgb(var(--accent-secondary) / <alpha-value>)",
           soft: "var(--accent-soft)",
         },
-        gold: {
-          DEFAULT: "rgb(var(--gold) / <alpha-value>)",
-          soft: "var(--gold-soft)",
-        },
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
